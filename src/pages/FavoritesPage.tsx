@@ -4,8 +4,7 @@ import { useMovieStore } from '@/store/movieStore';
 import MovieGrid from '@/components/movies/MovieGrid';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Heart, Film } from 'lucide-react';
-import type { Movie } from '@/types';
+import { Film } from 'lucide-react';
 
 type SortOption = 'title-asc' | 'title-desc' | 'rating-desc' | 'rating-asc';
 
