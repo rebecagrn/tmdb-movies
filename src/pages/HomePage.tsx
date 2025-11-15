@@ -38,7 +38,12 @@ const HomePage = () => {
       }
 
       if (append) {
-        setMovies((prev) => [...prev, ...response.results]);
+        setMovies((prev) => {
+          // Filter out duplicates by movie ID
+          const existingIds = new Set(prev.map(m => m.id));
+          const newMovies = response.results.filter(m => !existingIds.has(m.id));
+          return [...prev, ...newMovies];
+        });
       } else {
         setMovies(response.results);
       }
