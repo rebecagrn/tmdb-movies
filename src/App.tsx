@@ -9,9 +9,9 @@ import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
       <Navbar />
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/movie/:id" element={<MovieDetailsPage />} />
@@ -20,7 +20,13 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-      <Toaster richColors position="top-center" />
+      <Toaster 
+        richColors 
+        position="top-center"
+        toastOptions={{
+          className: 'glass-strong border-white/20',
+        }}
+      />
     </div>
   );
 }

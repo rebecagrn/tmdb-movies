@@ -124,22 +124,24 @@ const SearchPage = () => {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold mb-2">
+    <div className="space-y-8 animate-fade-in">
+      <div className="glass-strong border-white/20 rounded-2xl p-6 animate-slide-up">
+        <h1 className="text-4xl font-bold mb-3 gradient-text">
           Resultados para: &quot;{query}&quot;
         </h1>
         {totalResults > 0 && (
-          <p className="text-muted-foreground">
-            Encontrados {totalResults} {totalResults === 1 ? 'filme' : 'filmes'}
+          <p className="text-slate-400 text-lg">
+            Encontrados <span className="text-yellow-400 font-semibold">{totalResults}</span> {totalResults === 1 ? 'filme' : 'filmes'}
           </p>
         )}
       </div>
 
-      <MovieGrid movies={movies} searchTerm={query} isLoading={false} />
+      <div className="animate-slide-up">
+        <MovieGrid movies={movies} searchTerm={query} isLoading={false} />
+      </div>
       
       {loadingMore && (
-        <div className="mt-8 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <LoadingSpinner />
         </div>
       )}

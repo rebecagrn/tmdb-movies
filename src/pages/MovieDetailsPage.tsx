@@ -69,41 +69,53 @@ const MovieDetailsPage = () => {
   }
 
   return (
-    <div className="space-y-6">
-      <Button variant="ghost" asChild>
-        <Link to="/" className="flex items-center gap-2">
+    <div className="space-y-8 animate-fade-in">
+      <Button 
+        variant="ghost" 
+        asChild
+        className="glass-strong border-white/20 hover:scale-105 transition-all duration-300"
+      >
+        <Link to="/" className="flex items-center gap-2 text-white hover:text-yellow-400">
           <ArrowLeft className="h-4 w-4" />
           Voltar
         </Link>
       </Button>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2 animate-slide-up">
         {/* Imagem Backdrop à esquerda */}
         <div className="space-y-4">
-          <img
-            src={getImageUrl(movie.backdrop_path, 'original')}
-            alt={movie.title}
-            className="w-full rounded-lg object-cover"
-          />
+          <div className="relative group overflow-hidden rounded-2xl glass border-white/10">
+            <img
+              src={getImageUrl(movie.backdrop_path, 'original')}
+              alt={movie.title}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </div>
         </div>
 
         {/* Conteúdo à direita */}
         <div className="space-y-6">
-          <div>
-            <h1 className="text-4xl font-bold mb-4">{movie.title}</h1>
+          <div className="glass-strong border-white/20 rounded-2xl p-6">
+            <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-white gradient-text">
+              {movie.title}
+            </h1>
             
             {/* Gêneros */}
             <div className="flex flex-wrap gap-2 mb-4">
               {movie.genres.map((genre) => (
-                <Badge key={genre.id} variant="secondary" className="bg-blue-500/20 text-blue-300">
+                <Badge 
+                  key={genre.id} 
+                  className="glass border-blue-400/30 bg-blue-500/20 text-blue-300 font-medium px-3 py-1"
+                >
                   {genre.name}
                 </Badge>
               ))}
             </div>
 
             {/* Data de lançamento */}
-            <p className="text-muted-foreground mb-2">
-              <strong>Data de lançamento:</strong>{' '}
+            <p className="text-slate-300 mb-3">
+              <strong className="text-white">Data de lançamento:</strong>{' '}
               {new Date(movie.release_date).toLocaleDateString('pt-BR', {
                 day: 'numeric',
                 month: 'long',
@@ -112,31 +124,32 @@ const MovieDetailsPage = () => {
             </p>
 
             {/* Nota TMDB */}
-            <div className="flex items-center gap-2 mb-6">
-              <span className="text-muted-foreground">Nota TMDB:</span>
-              <Badge className="bg-yellow-500 text-black font-semibold text-base px-3 py-1">
-                {movie.vote_average.toFixed(1)}
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-slate-300">Nota TMDB:</span>
+              <Badge className="glass-strong border-yellow-400/30 bg-yellow-400/20 text-yellow-300 font-bold text-lg px-4 py-2">
+                ⭐ {movie.vote_average.toFixed(1)}
               </Badge>
             </div>
           </div>
 
           {/* Sinopse */}
-          <div>
-            <h2 className="text-2xl font-semibold mb-3">Sinopse</h2>
-            <p className="text-muted-foreground leading-relaxed">{movie.overview}</p>
+          <div className="glass-strong border-white/20 rounded-2xl p-6">
+            <h2 className="text-2xl font-semibold mb-4 text-white">Sinopse</h2>
+            <p className="text-slate-300 leading-relaxed text-lg">{movie.overview}</p>
           </div>
 
           {/* Botão de favoritar */}
           <Button
             size="lg"
-            variant={favorite ? 'destructive' : 'default'}
             onClick={handleFavoriteToggle}
             className={cn(
-              'w-full',
-              favorite ? 'bg-red-500 hover:bg-red-600' : 'bg-red-600 hover:bg-red-700'
+              'w-full h-14 text-lg font-semibold rounded-xl transition-all duration-300 hover:scale-105 shadow-lg',
+              favorite 
+                ? 'bg-red-500/90 hover:bg-red-600 text-white border-red-400/30' 
+                : 'glass-strong border-red-400/30 bg-red-500/20 text-red-300 hover:bg-red-500/30'
             )}
           >
-            <Heart className={cn('mr-2 h-5 w-5', favorite && 'fill-current')} />
+            <Heart className={cn('mr-2 h-5 w-5 transition-all duration-300', favorite && 'fill-current scale-110')} />
             {favorite ? 'Remover dos Favoritos' : 'Adicionar aos Favoritos'}
           </Button>
         </div>

@@ -35,28 +35,32 @@ const FavoritesPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Meus Filmes Favoritos</h1>
-          <p className="mt-2 text-muted-foreground">
+    <div className="space-y-8 animate-fade-in">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="animate-slide-up">
+          <h1 className="text-4xl font-bold gradient-text mb-2">Meus Filmes Favoritos</h1>
+          <p className="text-slate-400 text-lg">
             {favorites.length} {favorites.length === 1 ? 'filme' : 'filmes'} favoritado{favorites.length !== 1 ? 's' : ''}
           </p>
         </div>
         {favorites.length > 0 && (
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 animate-slide-up">
             <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
-              <SelectTrigger className="w-[200px]">
+              <SelectTrigger className="w-[220px] glass-strong border-white/20 text-white">
                 <SelectValue placeholder="Ordenar por:" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="title-asc">Título (A-Z)</SelectItem>
-                <SelectItem value="title-desc">Título (Z-A)</SelectItem>
-                <SelectItem value="rating-desc">Nota (Maior-Menor)</SelectItem>
-                <SelectItem value="rating-asc">Nota (Menor-Maior)</SelectItem>
+              <SelectContent className="glass-strong border-white/20">
+                <SelectItem value="title-asc" className="text-white">Título (A-Z)</SelectItem>
+                <SelectItem value="title-desc" className="text-white">Título (Z-A)</SelectItem>
+                <SelectItem value="rating-desc" className="text-white">Nota (Maior-Menor)</SelectItem>
+                <SelectItem value="rating-asc" className="text-white">Nota (Menor-Maior)</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="destructive" onClick={clearFavorites}>
+            <Button 
+              variant="destructive" 
+              onClick={clearFavorites}
+              className="glass-strong border-red-400/30 bg-red-500/20 text-red-300 hover:bg-red-500/30 transition-all duration-300 hover:scale-105"
+            >
               Limpar Tudo
             </Button>
           </div>
@@ -64,24 +68,33 @@ const FavoritesPage = () => {
       </div>
 
       {favorites.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <Film className="mb-6 h-24 w-24 text-purple-400/50" />
-          <h2 className="mb-2 text-2xl font-semibold text-muted-foreground">
+        <div className="flex flex-col items-center justify-center py-24 text-center animate-fade-in">
+          <div className="relative mb-8">
+            <Film className="h-32 w-32 text-purple-400/30" />
+            <div className="absolute inset-0 bg-purple-400/20 blur-2xl rounded-full" />
+          </div>
+          <h2 className="mb-4 text-3xl font-semibold text-white">
             Nenhum filme favorito ainda
           </h2>
-          <p className="mb-6 text-muted-foreground max-w-md">
+          <p className="mb-8 text-slate-400 max-w-md text-lg">
             Comece explorando filmes populares e adicione seus favoritos!
           </p>
-          <Button asChild size="lg">
+          <Button 
+            asChild 
+            size="lg"
+            className="glass-strong border-yellow-400/30 bg-yellow-400/20 text-yellow-300 hover:bg-yellow-400/30 transition-all duration-300 hover:scale-105 px-8"
+          >
             <Link to="/">Explorar Filmes</Link>
           </Button>
         </div>
       ) : (
-        <MovieGrid
-          movies={sortedFavorites}
-          showTrash={true}
-          onRemove={handleRemove}
-        />
+        <div className="animate-slide-up">
+          <MovieGrid
+            movies={sortedFavorites}
+            showTrash={true}
+            onRemove={handleRemove}
+          />
+        </div>
       )}
     </div>
   );

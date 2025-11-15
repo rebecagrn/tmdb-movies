@@ -3,13 +3,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Heart, Film, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useMovieStore } from '@/store/movieStore';
 import { cn } from '@/lib/utils';
 
 const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const favorites = useMovieStore((state) => state.favorites);
   const [searchQuery, setSearchQuery] = useState('');
 
   const isActive = (path: string) => location.pathname === path;
@@ -35,25 +33,31 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-primary/95 backdrop-blur supports-[backdrop-filter]:bg-primary/60">
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between gap-4">
+    <nav className="sticky top-0 z-50 glass border-b border-white/10 shadow-lg shadow-black/20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between gap-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 text-xl font-bold text-primary-foreground">
-            <Film className="h-6 w-6 text-yellow-400" />
-            <span className="text-yellow-400">MovieDB</span>
+          <Link 
+            to="/" 
+            className="flex items-center gap-2.5 text-xl font-bold transition-all duration-300 hover:scale-105"
+          >
+            <div className="relative">
+              <Film className="h-7 w-7 text-yellow-400 drop-shadow-lg" />
+              <div className="absolute inset-0 bg-yellow-400/20 blur-xl rounded-full" />
+            </div>
+            <span className="gradient-text font-semibold tracking-tight">MovieDB</span>
           </Link>
 
           {/* Search Bar */}
-          <form onSubmit={handleSearch} className="flex-1 max-w-md">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <form onSubmit={handleSearch} className="flex-1 max-w-lg mx-4">
+            <div className="relative group">
+              <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-yellow-400" />
               <Input
                 type="text"
                 placeholder="Buscar filmes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 bg-background/50 border-background/20 text-foreground placeholder:text-muted-foreground"
+                className="pl-11 pr-4 h-11 glass-strong border-white/20 text-white placeholder:text-slate-400 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400/20 transition-all duration-300"
               />
             </div>
           </form>
@@ -61,23 +65,29 @@ const Navbar = () => {
           {/* Navigation */}
           <div className="flex items-center gap-2">
             <Button
-              variant={isActive('/') ? 'default' : 'ghost'}
+              variant="ghost"
               asChild
               className={cn(
-                isActive('/') && 'bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30'
+                "h-10 px-4 rounded-lg transition-all duration-300",
+                isActive('/') 
+                  ? "glass-strong text-white shadow-lg shadow-yellow-400/20" 
+                  : "text-slate-300 hover:text-white hover:bg-white/5"
               )}
             >
-              <Link to="/" className="text-primary-foreground">Home</Link>
+              <Link to="/">Home</Link>
             </Button>
             <Button
-              variant={isActive('/favorites') ? 'default' : 'ghost'}
+              variant="ghost"
               asChild
               className={cn(
-                isActive('/favorites') && 'bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30'
+                "h-10 px-4 rounded-lg transition-all duration-300",
+                isActive('/favorites')
+                  ? "glass-strong text-white shadow-lg shadow-yellow-400/20" 
+                  : "text-slate-300 hover:text-white hover:bg-white/5"
               )}
             >
-              <Link to="/favorites" className="flex items-center gap-2 text-primary-foreground">
-                <Heart className="h-4 w-4" />
+              <Link to="/favorites" className="flex items-center gap-2">
+                <Heart className={cn("h-4 w-4 transition-all", isActive('/favorites') && "fill-red-500 text-red-500")} />
                 <span>Favoritos</span>
               </Link>
             </Button>

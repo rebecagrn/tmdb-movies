@@ -4,18 +4,23 @@ import { Home } from 'lucide-react';
 
 const NotFoundPage = () => {
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-center">
-      <h1 className="mb-4 text-6xl font-bold">404</h1>
-      <h2 className="mb-2 text-2xl font-semibold">Page Not Found</h2>
-      <p className="mb-6 text-muted-foreground">
-        The page you're looking for doesn't exist.
-      </p>
-      <Button asChild>
-        <Link to="/" className="flex items-center gap-2">
-          <Home className="h-4 w-4" />
-          Go Home
-        </Link>
-      </Button>
+    <div className="flex flex-col items-center justify-center py-24 text-center animate-fade-in">
+      <div className="glass-strong border-white/20 rounded-3xl p-12 max-w-md">
+        <h1 className="mb-4 text-8xl font-bold gradient-text">404</h1>
+        <h2 className="mb-4 text-3xl font-semibold text-white">Página Não Encontrada</h2>
+        <p className="mb-8 text-slate-400 text-lg">
+          A página que você está procurando não existe.
+        </p>
+        <Button 
+          asChild
+          className="glass-strong border-yellow-400/30 bg-yellow-400/20 text-yellow-300 hover:bg-yellow-400/30 transition-all duration-300 hover:scale-105"
+        >
+          <Link to="/" className="flex items-center gap-2">
+            <Home className="h-4 w-4" />
+            Voltar para Home
+          </Link>
+        </Button>
+      </div>
     </div>
   );
 };
