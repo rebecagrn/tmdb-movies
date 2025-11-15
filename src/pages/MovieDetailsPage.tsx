@@ -73,115 +73,72 @@ const MovieDetailsPage = () => {
       <Button variant="ghost" asChild>
         <Link to="/" className="flex items-center gap-2">
           <ArrowLeft className="h-4 w-4" />
-          Back to Home
+          Voltar
         </Link>
       </Button>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Imagem Backdrop à esquerda */}
         <div className="space-y-4">
           <img
-            src={getImageUrl(movie.poster_path, 'w500')}
+            src={getImageUrl(movie.backdrop_path, 'original')}
             alt={movie.title}
             className="w-full rounded-lg object-cover"
           />
         </div>
 
-        <div className="space-y-4">
-          <div className="flex items-start justify-between">
-            <div>
-              <h1 className="text-3xl font-bold">{movie.title}</h1>
-              {movie.tagline && (
-                <p className="mt-2 text-lg italic text-muted-foreground">
-                  {movie.tagline}
-                </p>
-              )}
+        {/* Conteúdo à direita */}
+        <div className="space-y-6">
+          <div>
+            <h1 className="text-4xl font-bold mb-4">{movie.title}</h1>
+            
+            {/* Gêneros */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              {movie.genres.map((genre) => (
+                <Badge key={genre.id} variant="secondary" className="bg-blue-500/20 text-blue-300">
+                  {genre.name}
+                </Badge>
+              ))}
             </div>
-            <Button
-              size="icon"
-              variant={favorite ? 'default' : 'outline'}
-              onClick={handleFavoriteToggle}
-              className={cn(favorite && 'bg-red-500 hover:bg-red-600')}
-            >
-              <Heart className={cn('h-5 w-5', favorite && 'fill-current')} />
-            </Button>
-          </div>
 
-          <div className="flex flex-wrap gap-2">
-            {movie.genres.map((genre) => (
-              <Badge key={genre.id} variant="secondary">
-                {genre.name}
+            {/* Data de lançamento */}
+            <p className="text-muted-foreground mb-2">
+              <strong>Data de lançamento:</strong>{' '}
+              {new Date(movie.release_date).toLocaleDateString('pt-BR', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              })}
+            </p>
+
+            {/* Nota TMDB */}
+            <div className="flex items-center gap-2 mb-6">
+              <span className="text-muted-foreground">Nota TMDB:</span>
+              <Badge className="bg-yellow-500 text-black font-semibold text-base px-3 py-1">
+                {movie.vote_average.toFixed(1)}
               </Badge>
-            ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <Card>
-              <CardContent className="flex items-center gap-2 pt-6">
-                <Star className="h-5 w-5 text-yellow-500" />
-                <div>
-                  <p className="text-sm text-muted-foreground">Rating</p>
-                  <p className="font-semibold">{movie.vote_average.toFixed(1)} / 10</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="flex items-center gap-2 pt-6">
-                <Calendar className="h-5 w-5" />
-                <div>
-                  <p className="text-sm text-muted-foreground">Release Date</p>
-                  <p className="font-semibold">
-                    {new Date(movie.release_date).toLocaleDateString()}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-
-            {movie.runtime > 0 && (
-              <Card>
-                <CardContent className="flex items-center gap-2 pt-6">
-                  <Clock className="h-5 w-5" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">Runtime</p>
-                    <p className="font-semibold">{movie.runtime} min</p>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {movie.status && (
-              <Card>
-                <CardContent className="flex items-center gap-2 pt-6">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Status</p>
-                    <p className="font-semibold">{movie.status}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+          {/* Sinopse */}
+          <div>
+            <h2 className="text-2xl font-semibold mb-3">Sinopse</h2>
+            <p className="text-muted-foreground leading-relaxed">{movie.overview}</p>
           </div>
 
-          <Card>
-            <CardContent className="pt-6">
-              <h2 className="mb-2 text-xl font-semibold">Overview</h2>
-              <p className="text-muted-foreground">{movie.overview}</p>
-            </CardContent>
-          </Card>
-
-          {movie.production_companies.length > 0 && (
-            <Card>
-              <CardContent className="pt-6">
-                <h2 className="mb-2 text-xl font-semibold">Production Companies</h2>
-                <div className="flex flex-wrap gap-2">
-                  {movie.production_companies.map((company) => (
-                    <Badge key={company.id} variant="outline">
-                      {company.name}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          )}
+          {/* Botão de favoritar */}
+          <Button
+            size="lg"
+            variant={favorite ? 'destructive' : 'default'}
+            onClick={handleFavoriteToggle}
+            className={cn(
+              'w-full',
+              favorite ? 'bg-red-500 hover:bg-red-600' : 'bg-red-600 hover:bg-red-700'
+            )}
+          >
+            <Heart className={cn('mr-2 h-5 w-5', favorite && 'fill-current')} />
+            {favorite ? 'Remover dos Favoritos' : 'Adicionar aos Favoritos'}
+          </Button>
         </div>
       </div>
     </div>

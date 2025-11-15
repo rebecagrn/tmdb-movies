@@ -1,32 +1,35 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import SearchBar from '@/components/shared/SearchBar';
 import MovieGrid from '@/components/movies/MovieGrid';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import ErrorMessage from '@/components/shared/ErrorMessage';
 import { tmdbApi } from '@/services/tmdbApi';
-import type { Movie, ApiError } from '@/types';
+import type { Movie, ApiError, TMDBResponse } from '@/types';
 import { toast } from 'sonner';
 
-type MovieCategory = 'popular' | 'top_rated' | 'now_playing' | 'search';
+type MovieCategory = 'popular' | 'top_rated' | 'now_playing';
 
 const HomePage = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [category, setCategory] = useState<MovieCategory>('popular');
-  const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+  const observerTarget = useRef<HTMLDivElement>(null);
 
-  const fetchMovies = async (cat: MovieCategory, query: string = '', pageNum: number = 1) => {
+  const fetchMovies = useCallback(async (cat: MovieCategory, pageNum: number = 1, append: boolean = false) => {
     try {
-      setLoading(true);
+      if (append) {
+        setLoadingMore(true);
+      } else {
+        setLoading(true);
+      }
       setError(null);
 
-      let response;
-      if (cat === 'search' && query) {
-        response = await tmdbApi.searchMovies(query, pageNum);
-      } else if (cat === 'popular') {
+      let response: TMDBResponse<Movie>;
+      if (cat === 'popular') {
         response = await tmdbApi.getPopularMovies(pageNum);
       } else if (cat === 'top_rated') {
         response = await tmdbApi.getTopRatedMovies(pageNum);
@@ -34,95 +37,86 @@ const HomePage = () => {
         response = await tmdbApi.getNowPlayingMovies(pageNum);
       }
 
-      if (pageNum === 1) {
-        setMovies(response.results);
-      } else {
+      if (append) {
         setMovies((prev) => [...prev, ...response.results]);
+      } else {
+        setMovies(response.results);
       }
+
+      setHasMore(pageNum < response.total_pages);
     } catch (err) {
       const apiError = err as ApiError;
-      const errorMessage = apiError.message || 'Failed to fetch movies';
+      const errorMessage = apiError.message || 'Falha ao carregar filmes';
       setError(errorMessage);
       toast.error(errorMessage);
     } finally {
       setLoading(false);
+      setLoadingMore(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    if (category === 'search' && !searchQuery) {
-      setMovies([]);
-      setLoading(false);
-      return;
-    }
-    fetchMovies(category, searchQuery, 1);
     setPage(1);
-  }, [category]);
+    setHasMore(true);
+    fetchMovies(category, 1, false);
+  }, [category, fetchMovies]);
 
+  // Infinite scroll observer
   useEffect(() => {
-    if (category === 'search' && searchQuery) {
-      fetchMovies('search', searchQuery, 1);
-      setPage(1);
-    }
-  }, [searchQuery]);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !loading && !loadingMore) {
+          const nextPage = page + 1;
+          setPage(nextPage);
+          fetchMovies(category, nextPage, true);
+        }
+      },
+      { threshold: 0.1 }
+    );
 
-  const handleSearch = (query: string) => {
-    setSearchQuery(query);
-    setCategory('search');
-  };
+    const currentTarget = observerTarget.current;
+    if (currentTarget) {
+      observer.observe(currentTarget);
+    }
+
+    return () => {
+      if (currentTarget) {
+        observer.unobserve(currentTarget);
+      }
+    };
+  }, [hasMore, loading, loadingMore, page, category, fetchMovies]);
 
   const handleCategoryChange = (value: string) => {
     setCategory(value as MovieCategory);
-    setSearchQuery('');
   };
 
-  const handleLoadMore = () => {
-    const nextPage = page + 1;
-    fetchMovies(category, searchQuery, nextPage);
-    setPage(nextPage);
-  };
-
-  if (error && movies.length === 0) {
-    return (
-      <ErrorMessage
-        message={error}
-        onRetry={() => fetchMovies(category, searchQuery, page)}
-      />
-    );
-  }
 
   return (
     <div className="space-y-6">
-      <div className="space-y-4">
-        <h1 className="text-3xl font-bold">Discover Movies</h1>
-        <SearchBar onSearch={handleSearch} />
-      </div>
-
       <Tabs value={category} onValueChange={handleCategoryChange}>
         <TabsList>
-          <TabsTrigger value="popular">Popular</TabsTrigger>
-          <TabsTrigger value="top_rated">Top Rated</TabsTrigger>
-          <TabsTrigger value="now_playing">Now Playing</TabsTrigger>
-          {searchQuery && <TabsTrigger value="search">Search Results</TabsTrigger>}
+          <TabsTrigger value="popular">Populares</TabsTrigger>
+          <TabsTrigger value="top_rated">Mais Bem Avaliados</TabsTrigger>
+          <TabsTrigger value="now_playing">Em Cartaz</TabsTrigger>
         </TabsList>
 
         <TabsContent value={category} className="mt-6">
           {loading && movies.length === 0 ? (
             <LoadingSpinner />
+          ) : error && movies.length === 0 ? (
+            <ErrorMessage
+              message={error}
+              onRetry={() => fetchMovies(category, 1, false)}
+            />
           ) : (
             <>
               <MovieGrid movies={movies} isLoading={false} />
-              {movies.length > 0 && (
+              {loadingMore && (
                 <div className="mt-8 flex justify-center">
-                  <button
-                    onClick={handleLoadMore}
-                    disabled={loading}
-                    className="rounded-md bg-primary px-6 py-2 text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
-                  >
-                    {loading ? 'Loading...' : 'Load More'}
-                  </button>
+                  <LoadingSpinner />
                 </div>
               )}
+              <div ref={observerTarget} className="h-10" />
             </>
           )}
         </TabsContent>
