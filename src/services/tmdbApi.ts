@@ -2,13 +2,13 @@ import axios from 'axios';
 import type { Movie, MovieDetails, TMDBResponse, ApiError } from '@/types';
 
 const API_BASE_URL = 'https://api.themoviedb.org/3';
-// Note: In production, this should be stored in an environment variable
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY || '';
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   params: {
     api_key: API_KEY,
+    language: 'pt-BR', // Default language - can be changed if needed
   },
 });
 
