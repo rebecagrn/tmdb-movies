@@ -12,11 +12,11 @@ interface MovieGridProps {
 const MovieGrid = ({ movies, isLoading, searchTerm, showTrash, onRemove }: MovieGridProps) => {
   if (isLoading && movies.length === 0) {
     return (
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
         {[...Array(8)].map((_, i) => (
           <div
             key={i}
-            className="h-[600px] animate-pulse rounded-lg bg-muted"
+            className="h-[500px] sm:h-[550px] lg:h-[600px] animate-pulse rounded-lg glass border-white/10"
           />
         ))}
       </div>
@@ -32,7 +32,7 @@ const MovieGrid = ({ movies, isLoading, searchTerm, showTrash, onRemove }: Movie
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
       {movies.map((movie) => (
         <MovieCard
           key={movie.id}

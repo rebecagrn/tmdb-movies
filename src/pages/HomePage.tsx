@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import CategoryTabs from '@/components/movies/CategoryTabs';
 import MovieGrid from '@/components/movies/MovieGrid';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import ErrorMessage from '@/components/shared/ErrorMessage';
@@ -97,50 +97,27 @@ const HomePage = () => {
 
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <Tabs value={category} onValueChange={handleCategoryChange} className="w-full">
-        <TabsList className="glass-strong border-white/20 p-1.5 gap-2">
-          <TabsTrigger 
-            value="popular"
-            className="data-[state=active]:glass data-[state=active]:text-yellow-400 data-[state=active]:shadow-lg data-[state=active]:shadow-yellow-400/20 transition-all duration-300 rounded-lg px-6"
-          >
-            Populares
-          </TabsTrigger>
-          <TabsTrigger 
-            value="top_rated"
-            className="data-[state=active]:glass data-[state=active]:text-yellow-400 data-[state=active]:shadow-lg data-[state=active]:shadow-yellow-400/20 transition-all duration-300 rounded-lg px-6"
-          >
-            Mais Bem Avaliados
-          </TabsTrigger>
-          <TabsTrigger 
-            value="now_playing"
-            className="data-[state=active]:glass data-[state=active]:text-yellow-400 data-[state=active]:shadow-lg data-[state=active]:shadow-yellow-400/20 transition-all duration-300 rounded-lg px-6"
-          >
-            Em Cartaz
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value={category} className="mt-8 animate-slide-up">
-          {loading && movies.length === 0 ? (
-            <LoadingSpinner />
-          ) : error && movies.length === 0 ? (
-            <ErrorMessage
-              message={error}
-              onRetry={() => fetchMovies(category, 1, false)}
-            />
-          ) : (
-            <>
-              <MovieGrid movies={movies} isLoading={false} />
-              {loadingMore && (
-                <div className="mt-12 flex justify-center">
-                  <LoadingSpinner />
-                </div>
-              )}
-              <div ref={observerTarget} className="h-10" />
-            </>
-          )}
-        </TabsContent>
-      </Tabs>
+    <div className="space-y-6 sm:space-y-8 animate-fade-in">
+      <CategoryTabs category={category} onCategoryChange={handleCategoryChange}>
+        {loading && movies.length === 0 ? (
+          <LoadingSpinner />
+        ) : error && movies.length === 0 ? (
+          <ErrorMessage
+            message={error}
+            onRetry={() => fetchMovies(category, 1, false)}
+          />
+        ) : (
+          <>
+            <MovieGrid movies={movies} isLoading={false} />
+            {loadingMore && (
+              <div className="mt-8 sm:mt-12 flex justify-center">
+                <LoadingSpinner />
+              </div>
+            )}
+            <div ref={observerTarget} className="h-10" />
+          </>
+        )}
+      </CategoryTabs>
     </div>
   );
 };
