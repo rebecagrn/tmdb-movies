@@ -1,15 +1,27 @@
 import axios from 'axios';
 import type { Movie, MovieDetails, TMDBResponse, ApiError } from '@/types';
+import { getEnvVar } from '@/config/env';
 
 const API_BASE_URL = 'https://api.themoviedb.org/3';
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY || '';
+
+// Get API key dynamically to ensure it's available when needed
+const getApiKey = () => getEnvVar('VITE_TMDB_API_KEY');
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   params: {
-    api_key: API_KEY,
     language: 'pt-BR', // Default language - can be changed if needed
   },
+});
+
+// Add API key to all requests via interceptor
+apiClient.interceptors.request.use((config) => {
+  if (config.params) {
+    config.params.api_key = getApiKey();
+  } else {
+    config.params = { api_key: getApiKey() };
+  }
+  return config;
 });
 
 // Interceptor for error handling

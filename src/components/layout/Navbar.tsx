@@ -19,7 +19,6 @@ const Navbar = () => {
   const searchParams = new URLSearchParams(location.search);
   const urlQuery = searchParams.get('q') || '';
 
-  // Update local state when URL changes
   useEffect(() => {
     if (location.pathname === '/search' && urlQuery) {
       setSearchQuery(urlQuery);

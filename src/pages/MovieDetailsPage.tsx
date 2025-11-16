@@ -81,7 +81,6 @@ const MovieDetailsPage = () => {
       </Button>
 
       <div className="grid gap-8 lg:grid-cols-2 animate-slide-up">
-        {/* Imagem Backdrop à esquerda */}
         <div className="space-y-4">
           <div className="relative group overflow-hidden rounded-2xl glass border-white/10">
             <img
@@ -93,14 +92,12 @@ const MovieDetailsPage = () => {
           </div>
         </div>
 
-        {/* Conteúdo à direita */}
         <div className="space-y-6">
           <div className="glass-strong border-white/20 rounded-2xl p-6">
             <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-white gradient-text">
               {movie.title}
             </h1>
             
-            {/* Gêneros */}
             <div className="flex flex-wrap gap-2 mb-4">
               {movie.genres.map((genre) => (
                 <Badge 
@@ -112,7 +109,6 @@ const MovieDetailsPage = () => {
               ))}
             </div>
 
-            {/* Data de lançamento */}
             <p className="text-slate-300 mb-3">
               <strong className="text-white">Data de lançamento:</strong>{' '}
               {new Date(movie.release_date).toLocaleDateString('pt-BR', {
@@ -122,7 +118,6 @@ const MovieDetailsPage = () => {
               })}
             </p>
 
-            {/* Nota TMDB */}
             <div className="flex items-center gap-3 mb-6">
               <span className="text-slate-300">Nota TMDB:</span>
               <Badge className="glass-strong border-yellow-400/30 bg-yellow-400/20 text-yellow-300 font-bold text-lg px-4 py-2">
@@ -131,13 +126,11 @@ const MovieDetailsPage = () => {
             </div>
           </div>
 
-          {/* Sinopse */}
           <div className="glass-strong border-white/20 rounded-2xl p-6">
             <h2 className="text-2xl font-semibold mb-4 text-white">Sinopse</h2>
             <p className="text-slate-300 leading-relaxed text-lg">{movie.overview}</p>
           </div>
 
-          {/* Botão de favoritar */}
           <Button
             size="lg"
             onClick={handleFavoriteToggle}
