@@ -64,7 +64,16 @@ const SheetContent = React.forwardRef<
       className={cn(sheetVariants({ side }), className)}
       {...props}
     >
+      {/* Default accessible title/description for screen readers.
+          Kept visually hidden so it doesn't affect layout, but satisfies
+          Radix Dialog a11y requirements when a consumer doesn't provide them. */}
+      <div className="sr-only">
+        <SheetTitle>Menu de navegação</SheetTitle>
+        <SheetDescription>Menu lateral da aplicação</SheetDescription>
+      </div>
+
       {children}
+
       <SheetPrimitive.Close className="absolute right-4 top-4 rounded-lg glass-strong border-white/20 p-2 opacity-80 hover:opacity-100 transition-all duration-300 hover:scale-110 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-yellow-400/50 focus:ring-offset-2 focus:ring-offset-transparent disabled:pointer-events-none">
         <X className="h-5 w-5 text-yellow-400" />
         <span className="sr-only">Close</span>
